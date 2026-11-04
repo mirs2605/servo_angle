@@ -1,0 +1,15 @@
+/** @mainpage servo_angle
+
+Arduino UnoでLiDARの首振りサーボを動かす。D9から角度指令を出し、指令角度・角速度・時刻をUSBシリアルで送る。
+
+各ファイルの説明からソースと宣言を参照できる。C/C++・Arduino・Python・JavaはDoxygenで解析する。Dart・Kotlin・ROS型定義・シェルはソース掲載ページを使う。コメントのない関数も一覧に含むが、その動作が説明済みという意味ではない。
+
+@section source_list ファイル一覧
+
+- @ref src/main.cpp "src/main.cpp"
+
+*/
+
+/** @file src/main.cpp
+ * @brief Arduino UnoでLiDARの首振りサーボを動かす。D9から角度指令を出し、指令角度・角速度・時刻をUSBシリアルで送る。
+ */
