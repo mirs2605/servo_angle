@@ -1,15 +1,15 @@
 /** @mainpage servo_angle
-
-Arduino UnoでLiDARの首振りサーボを動かす。D9から角度指令を出し、指令角度・角速度・時刻をUSBシリアルで送る。
-
-各ファイルの説明からソースと宣言を参照できる。C/C++・Arduino・Python・JavaはDoxygenで解析する。Dart・Kotlin・ROS型定義・シェルはソース掲載ページを使う。コメントのない関数も一覧に含むが、その動作が説明済みという意味ではない。
+Uno R3で草刈りMD10C（D5 PWM、D7 DIR）と首振りサーボ（D9）を制御する。
+A0の可変抵抗で草刈りPWMを操作する。起動後は最小位置を確認するまで出力0。
+角度指令とEEPROM保存済みの中心角を含むCSVは100 Hz目標、サーボ更新は50 Hz。
+角度は実測値ではなく、PCとUnoの時計は未同期。
+可変抵抗ADC値[0,1023]・PWM上限[0,191]・D5設定値[0,191]・操作量・起動待ち状態をP行で20 Hz目標で送る。
+PWM設定値は波形・電流・回転数の計測値ではない。
 
 @section source_list ファイル一覧
-
-- @ref src/main.cpp "src/main.cpp"
-
+- @ref src/main.cpp : 可変抵抗の読取り、起動条件の確認、首振り軌道・CSV送信。
+- test/test_control.cpp : ホスト上で起動条件、可変抵抗の反映、送信周期を検証する。
+- test/stubs/Arduino.h : ホスト検証用の時刻・ADC・PWM・シリアル代替。
+- test/stubs/EEPROM.h : ホスト検証用の中心角の記憶。
+- test/stubs/Servo.h : ホスト検証用のサーボ指令記録。
 */
-
-/** @file src/main.cpp
- * @brief Arduino UnoでLiDARの首振りサーボを動かす。D9から角度指令を出し、指令角度・角速度・時刻をUSBシリアルで送る。
- */
